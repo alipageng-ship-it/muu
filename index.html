@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lokal Pedia | Direktori Terlengkap Aceh Timur & Langsa</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #8B0000;
+            --secondary: #2a9d8f;
+            --info: #0077b6;
+            --dark: #1a1a1a;
+            --light: #f8f9fa;
+            --white: #ffffff;
+            --shadow: 0 10px 30px rgba(0,0,0,0.08);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Plus Jakarta Sans', sans-serif; background-color: var(--light); color: var(--dark); overflow-x: hidden; scroll-behavior: smooth; }
+
+        /* Navbar */
+        nav {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 18px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 2000;
+            box-shadow: 0 2px 20px rgba(0,0,0,0.05);
+        }
+        .logo { font-size: 1.6rem; font-weight: 800; color: var(--primary); letter-spacing: -1px; }
+        .logo span { color: var(--secondary); }
+        .nav-links a { text-decoration: none; color: var(--dark); margin-left: 25px; font-weight: 600; font-size: 0.95rem; transition: 0.3s; }
+        .nav-links a:hover { color: var(--primary); }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(45deg, rgba(139,0,0,0.8), rgba(42,157,143,0.7)), url('https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?q=80&w=1200');
+            background-size: cover; background-position: center;
+            height: 50vh; display: flex; flex-direction: column; justify-content: center; align-items: center; color: white; text-align: center;
+            padding: 20px;
+        }
+        .hero h1 { font-size: 3.5rem; font-weight: 800; margin-bottom: 10px; }
+        .hero p { font-size: 1.2rem; opacity: 0.9; max-width: 600px; }
+
+        /* Multi-Switch Tab */
+        .main-tabs {
+            display: flex; justify-content: center; gap: 15px; margin-top: -35px; padding: 0 20px;
+        }
+        .tab-btn {
+            background: var(--white); border: none; padding: 18px 35px; border-radius: 50px;
+            font-weight: 700; cursor: pointer; transition: 0.4s; box-shadow: var(--shadow);
+            display: flex; align-items: center; gap: 10px; font-size: 1rem;
+        }
+        .tab-btn i { font-size: 1.2rem; }
+        
+        .tab-btn.active-kuliner { background: var(--primary); color: white; }
+        .tab-btn.active-jasa { background: var(--secondary); color: white; }
+        .tab-btn.active-wisata { background: var(--info); color: white; }
+
+        /* Content Sections */
+        .section { display: none; padding: 60px 8%; animation: slideUp 0.6s ease forwards; }
+        .active-section { display: block; }
+
+        @keyframes slideUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+
+        /* Grid System */
+        .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 30px; }
+        
+        /* Premium Card Style */
+        .card {
+            background: var(--white); border-radius: 24px; overflow: hidden; 
+            box-shadow: var(--shadow); transition: 0.3s; border: 1px solid rgba(0,0,0,0.03);
+            display: flex; flex-direction: column;
+        }
+        .card:hover { transform: translateY(-12px); box-shadow: 0 20px 40px rgba(0,0,0,0.12); }
+        .card-img { width: 100%; height: 200px; background: #eee; position: relative; }
+        .card-img img { width: 100%; height: 100%; object-fit: cover; }
+        .card-tag { position: absolute; top: 15px; left: 15px; padding: 5px 15px; border-radius: 10px; color: white; font-size: 0.75rem; font-weight: 700; }
+
+        .card-body { padding: 25px; flex-grow: 1; display: flex; flex-direction: column; }
+        .card-body h3 { margin-bottom: 12px; font-size: 1.4rem; }
+        .card-body p { color: #666; font-size: 0.95rem; margin-bottom: 20px; flex-grow: 1; }
+
+        .btn-action {
+            display: flex; align-items: center; justify-content: center; gap: 10px;
+            padding: 12px; border-radius: 14px; text-decoration: none; font-weight: 700;
+            transition: 0.3s;
+        }
+        .btn-wa { background: #25D366; color: white; }
+        .btn-wa:hover { background: #1eb954; }
+        .btn-map { background: #f0f0f0; color: var(--dark); margin-top: 10px; }
+
+        /* Footer */
+        footer { background: var(--dark); color: white; padding: 60px 8% 30px; text-align: center; }
+        .footer-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 40px; margin-bottom: 40px; text-align: left; }
+        .footer-logo { font-size: 2rem; font-weight: 800; margin-bottom: 20px; }
+        
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2.2rem; }
+            .main-tabs { flex-direction: column; align-items: stretch; margin-top: -60px; }
+            .tab-btn { border-radius: 15px; justify-content: center; }
+            .nav-links { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="logo">LOKAL<span>PEDIA</span></div>
+        <div class="nav-links">
+            <a href="#">Beranda</a>
+            <a href="#katalog">Eksplorasi</a>
+            <a href="#">Tentang Kami</a>
+        </div>
+    </nav>
+
+    <section class="hero">
+        <h1 id="hero-title">Aceh Timur & Langsa</h1>
+        <p id="hero-desc">Satu platform untuk semua kebutuhan lokal Anda. Kuliner, Jasa, hingga Wisata.</p>
+    </section>
+
+    <div class="main-tabs" id="katalog">
+        <button id="tabKuliner" class="tab-btn active-kuliner" onclick="switchTab('kuliner')">
+            <i class="fas fa-utensils"></i> Kuliner & Jajanan
+        </button>
+        <button id="tabJasa" class="tab-btn" onclick="switchTab('jasa')">
+            <i class="fas fa-tools"></i> Jasa Perbaikan
+        </button>
+        <button id="tabWisata" class="tab-btn" onclick="switchTab('wisata')">
+            <i class="fas fa-camera-retro"></i> Wisata & Oleh-oleh
+        </button>
+    </div>
+
+    <div id="sectionKuliner" class="section active-section">
+        <div class="grid">
+            <div class="card">
+                <div class="card-img">
+                    <img src="https://images.unsplash.com/photo-1512058560366-cd242d45869d?q=80&w=400" alt="Mie Aceh">
+                    <span class="card-tag" style="background: var(--primary);">Idi Rayeuk</span>
+                </div>
+                <div class="card-body">
+                    <h3>Mie Aceh Kepiting</h3>
+                    <p>Olahan mie rempah legendaris dengan kepiting bakau segar hasil nelayan lokal.</p>
+                    <a href="#" class="btn-action btn-wa"><i class="fab fa-whatsapp"></i> Pesan Delivery</a>
+                </div>
+            </div>
+            <div class="card">
+                <div class="card-img">
+                    <img src="https://images.unsplash.com/photo-1596797038530-2c39da0c7d11?q=80&w=400" alt="Pisang Srikaya">
+                    <span class="card-tag" style="background: var(--primary);">Kota Langsa</span>
+                </div>
+                <div class="card-body">
+                    <h3>Pisang Goreng Srikaya</h3>
+                    <p>Jajanan sore ikonik Langsa. Pisang renyah dengan selai srikaya buatan sendiri.</p>
+                    <a href="#" class="btn-action btn-wa"><i class="fab fa-whatsapp"></i> Pesan Sekarang</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="sectionJasa" class="section">
+        <div class="grid">
+            <div class="card">
+                <div class="card-body">
+                    <span class="card-tag" style="background: var(--secondary); position:static;">Kota Langsa</span>
+                    <h3 style="margin-top:15px;">Service AC Jaya</h3>
+                    <p>Melayani cuci AC, perbaikan mesin, dan pengisian Freon. Panggilan 24 Jam.</p>
+                    <a href="#" class="btn-action btn-wa"><i class="fab fa-whatsapp"></i> Hubungi Teknisi</a>
+                </div>
+            </div>
+            <div class="card">
+                <div class="card-body">
+                    <span class="card-tag" style="background: var(--secondary); position:static;">Peureulak</span>
+                    <h3 style="margin-top:15px;">Bengkel Motor Din</h3>
+                    <p>Spesialis tune up, perbaikan mesin, dan modifikasi motor segala merk.</p>
+                    <a href="#" class="btn-action btn-wa"><i class="fab fa-whatsapp"></i> Chat Mekanik</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="sectionWisata" class="section">
+        <div class="grid">
+            <div class="card">
+                <div class="card-img">
+                    <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?q=80&w=400" alt="Mangrove">
+                    <span class="card-tag" style="background: var(--info);">Wisata Alam</span>
+                </div>
+                <div class="card-body">
+                    <h3>Hutan Mangrove Langsa</h3>
+                    <p>Nikmati udara segar dan pemandangan hutan bakau terbaik di Indonesia.</p>
+                    <a href="#" class="btn-action btn-map"><i class="fas fa-location-arrow"></i> Lihat Rute Peta</a>
+                </div>
+            </div>
+            <div class="card">
+                <div class="card-img">
+                    <img src="https://images.unsplash.com/photo-1621506289937-a8e4df240d0b?q=80&w=400" alt="Pantai">
+                    <span class="card-tag" style="background: var(--info);">Aceh Timur</span>
+                </div>
+                <div class="card-body">
+                    <h3>Pantai Pelangi</h3>
+                    <p>Destinasi favorit keluarga di Idi Rayeuk untuk menikmati sunset di sore hari.</p>
+                    <a href="#" class="btn-action btn-map"><i class="fas fa-location-arrow"></i> Petunjuk Arah</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="footer-grid">
+            <div>
+                <div class="footer-logo">LOKAL<span>PEDIA</span></div>
+                <p>Membantu menghubungkan warga Aceh Timur & Langsa dengan layanan lokal terbaik.</p>
+            </div>
+            <div>
+                <h4>Layanan</h4>
+                <p>Kuliner</p><p>Jasa Perbaikan</p><p>Wisata</p>
+            </div>
+            <div>
+                <h4>Kontak</h4>
+                <p>Email: halo@lokalpedia.com</p>
+                <p>WA: 0812-3456-7890</p>
+            </div>
+        </div>
+        <p style="border-top: 1px solid #333; padding-top: 20px;">Lokal Pedia &copy; 2026 | Berkontribusi untuk Ekonomi Lokal</p>
+    </footer>
+
+    <script>
+        function switchTab(type) {
+            // Sembunyikan semua section
+            document.querySelectorAll('.section').forEach(s => s.classList.remove('active-section'));
+            // Reset semua tombol
+            document.querySelectorAll('.tab-btn').forEach(b => {
+                b.classList.remove('active-kuliner', 'active-jasa', 'active-wisata');
+            });
+
+            const heroTitle = document.getElementById('hero-title');
+            
+            if(type === 'kuliner') {
+                document.getElementById('sectionKuliner').classList.add('active-section');
+                document.getElementById('tabKuliner').classList.add('active-kuliner');
+                heroTitle.innerText = "Kuliner Aceh Timur & Langsa";
+            } else if(type === 'jasa') {
+                document.getElementById('sectionJasa').classList.add('active-section');
+                document.getElementById('tabJasa').classList.add('active-jasa');
+                heroTitle.innerText = "Jasa Perbaikan Profesional";
+            } else if(type === 'wisata') {
+                document.getElementById('sectionWisata').classList.add('active-section');
+                document.getElementById('tabWisata').classList.add('active-wisata');
+                heroTitle.innerText = "Eksplorasi Wisata Lokal";
+            }
+        }
+    </script>
+</body>
+</html>
